@@ -73,6 +73,10 @@
                 <p id="workspace-subtitle">Real-time clocks and unified freight calculation tools.</p>
             </div>
             <div class="header-right">
+                <!-- Theme Switcher Switch Style Button -->
+                <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
                 <div class="quick-status">
                     <span class="status-indicator"></span>
                     <span id="quick-timezone-hint">100% Local Processing</span>
@@ -473,9 +477,38 @@
         </div>
     </aside>
 
-    <!-- INLINE TAB CONTROL SCRIPT -->
+    <!-- INLINE LAYOUT & THEME CONTROL SCRIPT -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Theme Switcher Switch Style Toggle Logic
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = themeToggleBtn.querySelector('i');
+
+            // Load stored theme or default to dark
+            const currentTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            updateThemeIcon(currentTheme);
+
+            themeToggleBtn.addEventListener('click', () => {
+                const activeTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme);
+            });
+
+            function updateThemeIcon(theme) {
+                if (theme === 'light') {
+                    themeIcon.className = 'fa-solid fa-sun';
+                    themeToggleBtn.style.color = '#eab308'; // Sunny gold!
+                } else {
+                    themeIcon.className = 'fa-solid fa-moon';
+                    themeToggleBtn.style.color = '#38bdf8'; // Sky blue!
+                }
+            }
+
+            // Tab navigation switching logic
             const navTabs = document.querySelectorAll('.nav-tab');
             const tabContents = document.querySelectorAll('.tab-content');
             const workspaceTitle = document.getElementById('workspace-title');

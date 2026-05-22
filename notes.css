@@ -81,7 +81,7 @@
     color: var(--text-muted);
     border: 1px solid var(--border-color);
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: all var(--transition-fast), background-color var(--transition-normal);
 }
 
 .nav-button:hover {
@@ -99,7 +99,7 @@
 /* Page container wrapper */
 .notes-pages-content {
     flex-grow: 1;
-    overflow: hidden; /* Hide overflow to enable custom scroll sections inside */
+    overflow: hidden;
     display: flex;
     flex-direction: column;
 }
@@ -142,7 +142,7 @@
 /* Textarea input */
 .page textarea {
     width: 100%;
-    background-color: #0b1222;
+    background-color: var(--input-bg);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-md);
     padding: 12px;
@@ -152,7 +152,7 @@
     min-height: 80px;
     height: 80px;
     resize: none;
-    transition: all var(--transition-fast);
+    transition: all var(--transition-fast), background-color var(--transition-normal);
     margin-bottom: 12px;
     flex-shrink: 0;
 }
@@ -227,7 +227,7 @@
     align-items: flex-start;
     gap: 16px;
     box-shadow: var(--shadow-sm);
-    transition: all var(--transition-fast);
+    transition: all var(--transition-fast), background-color var(--transition-normal);
     animation: entrySlideIn 0.2s ease-out;
 }
 
