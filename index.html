@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIF Tool Kit - Dispatch Dashboard</title>
+    
+    <!-- Google Fonts Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icon Set -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Modular Tool Stylesheets -->
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="calculator.css">
+    <link rel="stylesheet" href="notes.css">
+    <link rel="stylesheet" href="clock.css">
+    <link rel="stylesheet" href="converter.css">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="TIF.svg" alt="TIF Logo" class="brand-logo">
+            <div class="brand-info">
+                <span class="brand-title">TIF Tool Kit</span>
+                <span class="brand-subtitle">TRUCK IT FREIGHT</span>
+            </div>
+        </div>
+        
+        <nav class="nav-links">
+            <button class="nav-tab active" data-tab="dashboard-section">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-tab" data-tab="notes-section">
+                <i class="fa-solid fa-note-sticky"></i>
+                <span>Smart Notes</span>
+            </button>
+            <button class="nav-tab" data-tab="converter-section">
+                <i class="fa-solid fa-right-left"></i>
+                <span>Converter</span>
+            </button>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="toggle-drawer-btn" id="toggleDrawerBtn">
+                <i class="fa-solid fa-business-time"></i>
+                <span>Military Chart</span>
+            </button>
+            <div class="footer-meta">
+                <p>Gerreme &copy; 2025</p>
+                <p class="meta-hint">Secure Browser Tools</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+        <header class="workspace-header">
+            <div class="header-left">
+                <h1 id="workspace-title">Dispatch Dashboard</h1>
+                <p id="workspace-subtitle">Real-time clocks and unified freight calculation tools.</p>
+            </div>
+            <div class="header-right">
+                <div class="quick-status">
+                    <span class="status-indicator"></span>
+                    <span id="quick-timezone-hint">100% Local Processing</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-container">
+            
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard-section" class="tab-content active">
+                
+                <!-- Timezone Clocks Wrapper -->
+                <div class="dashboard-block clocks-wrapper">
+                    <div class="block-header">
+                        <h2><i class="fa-solid fa-earth-americas"></i> US Time Zone Clocks</h2>
+                        <p class="block-desc">Real-time logistics coordination clocks</p>
+                    </div>
+                    
+                    <div class="clock-container">
+                        <div class="clock pacific">
+                            <div class="timezone">Pacific Time (PT)</div>
+                            <div class="time" id="pacific-time">--:--:-- --</div>
+                            <div class="time-24h" id="pacific-time-24h">24h: --:--:--</div>
+                            <div class="date" id="pacific-date">-- --- ----</div>
+                        </div>
+                        
+                        <div class="clock mountain">
+                            <div class="timezone">Mountain Time (MT)</div>
+                            <div class="time" id="mountain-time">--:--:-- --</div>
+                            <div class="time-24h" id="mountain-time-24h">24h: --:--:--</div>
+                            <div class="date" id="mountain-date">-- --- ----</div>
+                        </div>
+                        
+                        <div class="clock central">
+                            <div class="timezone">Central Time (CT)</div>
+                            <div class="time" id="central-time">--:--:-- --</div>
+                            <div class="time-24h" id="central-time-24h">24h: --:--:--</div>
+                            <div class="date" id="central-date">-- --- ----</div>
+                        </div>
+                        
+                        <div class="clock eastern">
+                            <div class="timezone">Eastern Time (ET)</div>
+                            <div class="time" id="eastern-time">--:--:-- --</div>
+                            <div class="time-24h" id="eastern-time-24h">24h: --:--:--</div>
+                            <div class="date" id="eastern-date">-- --- ----</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculator Operations Grid -->
+                <div class="operations-grid">
+                    
+                    <!-- Card 1: Miles & Central Time -->
+                    <div class="op-card text-center">
+                        <div class="op-card-header">
+                            <h3><i class="fa-solid fa-route"></i> Transit Hours</h3>
+                            <p>Calculate transit using standard 55 MPH</p>
+                        </div>
+                        
+                        <div class="calculator">
+                            <div class="input-group">
+                                <input type="number" id="miles-input" placeholder="Enter transit miles" step="any">
+                            </div>
+                            <button onclick="calculateHours()" class="btn-primary">Divide by 55</button>
+                            <div class="result" id="result"></div>
+                            <div class="exact-value" id="exact-value"></div>
+                        </div>
+                        
+                        <div class="ctime-fetcher-wrapper">
+                            <div class="ctime-fetcher">
+                                <h4>Central Time Fetcher</h4>
+                                <div class="fetch-input-group">
+                                    <input type="text" id="central-time-input" placeholder="Central time placeholder" readonly>
+                                    <button onclick="fetchCentralTime()" class="btn-secondary">Fetch</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Compute Arrival -->
+                    <div class="op-card">
+                        <div class="op-card-header">
+                            <h3><i class="fa-solid fa-hourglass-half"></i> Compute Arrival</h3>
+                            <p>Sum travel hours and departure time</p>
+                        </div>
+                        
+                        <div class="compute-section">
+                            <div class="input-group">
+                                <label for="hours-input">Travel Hours</label>
+                                <input type="text" id="hours-input" placeholder="Paste hours result">
+                            </div>
+                            <div class="input-group">
+                                <label for="departure-time-input">Departure Time (Decimal)</label>
+                                <input type="text" id="departure-time-input" placeholder="e.g. 10.5 for 10:30">
+                            </div>
+                            <button onclick="calculateArrivalTime()" class="btn-primary">Calculate Arrival Time</button>
+                            <div class="compute-result" id="arrival-result">SUM Result: --</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Time Zone Adjuster -->
+                    <div class="op-card">
+                        <div class="op-card-header">
+                            <h3><i class="fa-solid fa-sliders"></i> Time Adjuster</h3>
+                            <p>Shift coordinates relative to CST</p>
+                        </div>
+                        
+                        <div class="timezone-adjuster">
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" id="pacific" name="timezone" value="-2">
+                                    <span class="radio-checkmark"></span>
+                                    <span class="radio-label">PST (CT -2)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" id="mountain" name="timezone" value="-1">
+                                    <span class="radio-checkmark"></span>
+                                    <span class="radio-label">MST (CT -1)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" id="central" name="timezone" value="0" checked>
+                                    <span class="radio-checkmark"></span>
+                                    <span class="radio-label">CST (CT 0)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" id="eastern" name="timezone" value="1">
+                                    <span class="radio-checkmark"></span>
+                                    <span class="radio-label">EST (CT +1)</span>
+                                </label>
+                            </div>
+                            <button onclick="adjustForTimezone()" class="btn-primary">Adjust Time</button>
+                            <div class="timezone-result" id="timezone-result">Adjusted Result: --</div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <script src="calculator.js"></script>
+            </section>
+            
+            <!-- NOTES SECTION -->
+            <section id="notes-section" class="tab-content">
+                <div class="notes-container">
+                    <div class="nav-bar">
+                        <button class="add-button" onclick="addNavButton()">
+                            <i class="fa-solid fa-plus-circle"></i> New Tab
+                        </button>
+                        <button class="remove-button" onclick="removeNavButton()">
+                            <i class="fa-solid fa-minus-circle"></i> Remove Tab
+                        </button>
+                        <button class="import-button" onclick="importData()">
+                            <i class="fa-solid fa-file-import"></i> Import
+                        </button>
+                        <button class="export-button" onclick="exportData()">
+                            <i class="fa-solid fa-file-export"></i> Export
+                        </button>
+                    </div>
+
+                    <div id="pages" class="notes-pages-content"></div>
+                </div>
+                <script src="notes.js"></script>
+            </section>
+            
+            <!-- CONVERTER SECTION -->
+            <section id="converter-section" class="tab-content">
+                <div class="converter-wrapper-box">
+                    <div class="tabs">
+                        <button class="tab-btn active" id="pdfTab">
+                            <i class="fas fa-file-pdf"></i> PDF to JPG
+                        </button>
+                        <button class="tab-btn" id="imageTab">
+                            <i class="fas fa-image"></i> Image to JPG
+                        </button>
+                    </div>
+                    
+                    <div class="converter-section">
+                        <!-- PDF to JPG Converter -->
+                        <div class="converter-content active" id="pdfConverter">
+                            <div class="upload-area" id="pdfDropArea">
+                                <div class="upload-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <h2 class="upload-text">Drag & Drop your PDF file</h2>
+                                <p class="upload-hint">Files are processed entirely locally in your browser</p>
+                                <button class="btn" id="selectPdfBtn">Select PDF File</button>
+                                <input type="file" id="pdfInput" class="file-input" accept=".pdf">
+                            </div>
+                            
+                            <div class="settings">
+                                <div class="setting-group">
+                                    <h3 class="setting-title">
+                                        <i class="fas fa-sliders-h setting-icon"></i> Quality Settings
+                                    </h3>
+                                    <div class="slider-display">
+                                        <span>JPG Quality:</span>
+                                        <span id="pdfQualityValue" class="quality-value">95%</span>
+                                    </div>
+                                    <input type="range" min="50" max="100" value="95" class="quality-slider" id="pdfQualitySlider">
+                                    <p class="quality-hint">Higher values = better quality & larger file size</p>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <h3 class="setting-title">
+                                        <i class="fas fa-ruler setting-icon"></i> Resolution (DPI)
+                                    </h3>
+                                    <div class="dpi-select">
+                                        <div class="dpi-option selected" data-dpi="150">150 DPI</div>
+                                        <div class="dpi-option" data-dpi="200">200 DPI</div>
+                                        <div class="dpi-option" data-dpi="300">300 DPI</div>
+                                        <div class="dpi-option" data-dpi="400">400 DPI</div>
+                                    </div>
+                                    <p class="dpi-hint">Higher DPI = better resolution & larger image size</p>
+                                </div>
+                            </div>
+                            
+                            <div class="preview-section" id="pdfPreviewSection">
+                                <h3 class="preview-title">Preview & Download</h3>
+                                <div class="preview-container" id="pdfPreviewContainer">
+                                    <!-- PDF preview images will be added here -->
+                                </div>
+                                
+                                <div class="action-buttons">
+                                    <button class="btn" id="downloadAllPdfBtn" disabled>
+                                        <i class="fas fa-download"></i> Download All Pages
+                                    </button>
+                                    <button class="btn btn-outline" id="resetPdfBtn">
+                                        <i class="fas fa-redo"></i> Reset Converter
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="progress-container" id="pdfProgressContainer">
+                                <div class="progress-bar" id="pdfProgressBar"></div>
+                            </div>
+                            
+                            <div class="status" id="pdfStatusMessage">Ready to convert PDF files</div>
+                        </div>
+                        
+                        <!-- Image to JPG Converter -->
+                        <div class="converter-content" id="imageConverter">
+                            <div class="upload-area" id="imageDropArea">
+                                <div class="upload-icon">
+                                    <i class="fas fa-images"></i>
+                                </div>
+                                <h2 class="upload-text">Drag & Drop your Images</h2>
+                                <p class="upload-hint">Supports JPG, PNG, GIF, WEBP, BMP</p>
+                                <button class="btn" id="selectImageBtn">Select Image Files</button>
+                                <input type="file" id="imageInput" class="file-input" accept="image/*" multiple>
+                            </div>
+                            
+                            <div class="settings">
+                                <div class="setting-group">
+                                    <h3 class="setting-title">
+                                        <i class="fas fa-sliders-h setting-icon"></i> Quality Settings
+                                    </h3>
+                                    <div class="slider-display">
+                                        <span>JPG Quality:</span>
+                                        <span id="imageQualityValue" class="quality-value">90%</span>
+                                    </div>
+                                    <input type="range" min="50" max="100" value="90" class="quality-slider" id="imageQualitySlider">
+                                    <p class="quality-hint">Higher values = better quality & larger file size</p>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <h3 class="setting-title">
+                                        <i class="fas fa-info-circle setting-icon"></i> Converter Notice
+                                    </h3>
+                                    <p class="notice-text">Your photos are transformed to optimized JPG formats instantly.</p>
+                                    <p class="notice-text">Original EXIF data and meta data are preserved in download.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="preview-section" id="imagePreviewSection">
+                                <h3 class="preview-title">Preview & Download</h3>
+                                <div class="preview-container" id="imagePreviewContainer">
+                                    <!-- Image previews will be added here -->
+                                </div>
+                                
+                                <div class="action-buttons">
+                                    <button class="btn" id="downloadAllImageBtn" disabled>
+                                        <i class="fas fa-download"></i> Download All Images
+                                    </button>
+                                    <button class="btn btn-outline" id="resetImageBtn">
+                                        <i class="fas fa-redo"></i> Reset Converter
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="progress-container" id="imageProgressContainer">
+                                <div class="progress-bar" id="imageProgressBar"></div>
+                            </div>
+                            
+                            <div class="status" id="imageStatusMessage">Ready to convert images</div>
+                        </div>
+                    </div>
+                </div>
+                <script src="converter.js"></script>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- RIGHT COLLAPSIBLE DRAWER -->
+    <aside class="right-drawer" id="military-drawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-business-time"></i> Military Time Conversion</h3>
+            <button class="close-drawer-btn" id="closeDrawerBtn">&times;</button>
+        </div>
+        <div class="drawer-content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Standard (AM)</th>
+                        <th>Military</th>
+                        <th>Standard (PM)</th>
+                        <th>Military</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>12:00 AM (Mid)</td>
+                        <td>0000</td>
+                        <td>12:00 PM (Noon)</td>
+                        <td>1200</td>
+                    </tr>
+                    <tr>
+                        <td>1:00 AM</td>
+                        <td>0100</td>
+                        <td>1:00 PM</td>
+                        <td>1300</td>
+                    </tr>
+                    <tr>
+                        <td>2:00 AM</td>
+                        <td>0200</td>
+                        <td>2:00 PM</td>
+                        <td>1400</td>
+                    </tr>
+                    <tr>
+                        <td>3:00 AM</td>
+                        <td>0300</td>
+                        <td>3:00 PM</td>
+                        <td>1500</td>
+                    </tr>
+                    <tr>
+                        <td>4:00 AM</td>
+                        <td>0400</td>
+                        <td>4:00 PM</td>
+                        <td>1600</td>
+                    </tr>
+                    <tr>
+                        <td>5:00 AM</td>
+                        <td>0500</td>
+                        <td>5:00 PM</td>
+                        <td>1700</td>
+                    </tr>
+                    <tr>
+                        <td>6:00 AM</td>
+                        <td>0600</td>
+                        <td>6:00 PM</td>
+                        <td>1800</td>
+                    </tr>
+                    <tr>
+                        <td>7:00 AM</td>
+                        <td>0700</td>
+                        <td>7:00 PM</td>
+                        <td>1900</td>
+                    </tr>
+                    <tr>
+                        <td>8:00 AM</td>
+                        <td>0800</td>
+                        <td>8:00 PM</td>
+                        <td>2000</td>
+                    </tr>
+                    <tr>
+                        <td>9:00 AM</td>
+                        <td>0900</td>
+                        <td>9:00 PM</td>
+                        <td>2100</td>
+                    </tr>
+                    <tr>
+                        <td>10:00 AM</td>
+                        <td>1000</td>
+                        <td>10:00 PM</td>
+                        <td>2200</td>
+                    </tr>
+                    <tr>
+                        <td>11:00 AM</td>
+                        <td>1100</td>
+                        <td>11:00 PM</td>
+                        <td>2300</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="drawer-note">
+                <strong>Tip:</strong> For PM standard times, simply add 12 to the hour (except 12 PM itself). For AM hours, pad a leading zero to single digits.
+            </p>
+        </div>
+    </aside>
+
+    <!-- INLINE TAB CONTROL SCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navTabs = document.querySelectorAll('.nav-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const workspaceTitle = document.getElementById('workspace-title');
+            const workspaceSubtitle = document.getElementById('workspace-subtitle');
+
+            const tabDetails = {
+                'dashboard-section': {
+                    title: 'Dispatch Dashboard',
+                    subtitle: 'Real-time clocks and unified freight calculation tools.'
+                },
+                'notes-section': {
+                    title: 'Smart Notes',
+                    subtitle: 'Organize your freight shipments, instructions, and load details.'
+                },
+                'converter-section': {
+                    title: 'Dual-Format Converter',
+                    subtitle: 'Securely convert PDFs and images right in your browser.'
+                }
+            };
+
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetTab = tab.dataset.tab;
+                    
+                    // Update active states
+                    navTabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                    
+                    // Update titles
+                    workspaceTitle.textContent = tabDetails[targetTab].title;
+                    workspaceSubtitle.textContent = tabDetails[targetTab].subtitle;
+                });
+            });
+
+            // Drawer Toggle Logic
+            const militaryDrawer = document.getElementById('military-drawer');
+            const toggleDrawerBtn = document.getElementById('toggleDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+            toggleDrawerBtn.addEventListener('click', () => {
+                militaryDrawer.classList.toggle('open');
+            });
+
+            closeDrawerBtn.addEventListener('click', () => {
+                militaryDrawer.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>
